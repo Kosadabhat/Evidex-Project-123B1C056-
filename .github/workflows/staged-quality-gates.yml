@@ -1,0 +1,203 @@
+name: Staged Quality Gates
+
+on:
+  pull_request:
+    paths:
+      - "backend/**"
+      - "frontend/**"
+      - ".github/workflows/**"
+  push:
+    branches:
+      - main
+      - master
+    paths:
+      - "backend/**"
+      - "frontend/**"
+      - ".github/workflows/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Backend syntax smoke check
+        run: python -m compileall backend/app
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Install frontend dependencies
+        run: npm ci --prefix frontend
+
+      - name: Run frontend lint
+        run: npm --prefix frontend run lint
+
+  unit:
+    runs-on: ubuntu-latest
+    needs: lint
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install backend dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r backend/requirements.txt
+          pip install pytest-cov
+
+      - name: Run backend unit tests with coverage
+        run: |
+          mkdir -p backend/test-artifacts
+          pytest \
+            backend/tests/test_password_policy.py \
+            backend/tests/test_password_policy_utils.py \
+            backend/tests/test_mfa_helpers.py \
+            backend/tests/test_magic_number_validation.py \
+            backend/tests/test_malware_scan.py \
+            backend/tests/test_refresh_token_helpers.py \
+            --junitxml=backend/test-artifacts/unit-junit.xml \
+            --cov=backend/app \
+            --cov-report=xml:backend/test-artifacts/unit-coverage.xml
+
+      - name: Upload unit test artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: unit-test-artifacts
+          path: backend/test-artifacts/
+
+  integration:
+    runs-on: ubuntu-latest
+    needs: unit
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install backend dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r backend/requirements.txt
+          pip install pytest-cov
+
+      - name: Run backend integration tests
+        run: |
+          mkdir -p backend/test-artifacts
+          pytest \
+            backend/tests/test_compliance_module15_schemas.py \
+            backend/tests/test_custody_transfer_schema.py \
+            backend/tests/test_evidence_sealing_schemas.py \
+            backend/tests/test_hash_migration_module16.py \
+            backend/tests/test_incident_request_constraints.py \
+            backend/tests/test_incident_schemas.py \
+            backend/tests/test_integrity_bulk_schema.py \
+            backend/tests/test_integrity_monitor_trends.py \
+            backend/tests/test_lifecycle_module13_schemas.py \
+            backend/tests/test_policy_management_module16_schemas.py \
+            --junitxml=backend/test-artifacts/integration-junit.xml \
+            --cov=backend/app \
+            --cov-report=xml:backend/test-artifacts/integration-coverage.xml
+
+      - name: Upload integration test artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: integration-test-artifacts
+          path: backend/test-artifacts/
+
+  contract:
+    runs-on: ubuntu-latest
+    needs: integration
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install backend dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r backend/requirements.txt
+
+      - name: Run contract and payload validation
+        run: |
+          mkdir -p backend/test-artifacts
+          python backend/tools/check_api_contracts.py
+          python backend/tools/check_api_schema_contracts.py
+          python backend/tools/check_permissions_matrix.py
+          pytest \
+            backend/tests/test_api_contracts_local.py \
+            backend/tests/test_api_schema_contracts_local.py \
+            backend/tests/test_permissions_matrix_local.py \
+            backend/tests/test_cases_alerts_payload_shapes.py \
+            backend/tests/test_reports_incidents_payload_shapes.py \
+            backend/tests/test_compliance_zero_trust_payload_shapes.py \
+            --junitxml=backend/test-artifacts/contract-junit.xml
+
+      - name: Upload contract test artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: contract-test-artifacts
+          path: backend/test-artifacts/
+
+  e2e-smoke:
+    runs-on: ubuntu-latest
+    needs: contract
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install backend dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r backend/requirements.txt
+
+      - name: Run smoke security journey tests
+        run: |
+          mkdir -p backend/test-artifacts
+          pytest \
+            backend/tests/test_security_lockout.py \
+            backend/tests/test_security_core.py \
+            backend/tests/test_signed_export_verification.py \
+            --junitxml=backend/test-artifacts/e2e-smoke-junit.xml
+
+      - name: Upload smoke test artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: e2e-smoke-test-artifacts
+          path: backend/test-artifacts/

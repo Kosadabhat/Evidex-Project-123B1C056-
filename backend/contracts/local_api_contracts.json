@@ -1,0 +1,193 @@
+{
+  "contracts": [
+    {
+      "name": "cases-list",
+      "method": "GET",
+      "path": "/cases",
+      "frontend_file": "frontend/src/api/cases.api.ts",
+      "backend_file": "backend/app/api/cases.py"
+    },
+    {
+      "name": "cases-get",
+      "method": "GET",
+      "path": "/cases/{case_id}",
+      "frontend_file": "frontend/src/api/cases.api.ts",
+      "backend_file": "backend/app/api/cases.py"
+    },
+    {
+      "name": "cases-create",
+      "method": "POST",
+      "path": "/cases",
+      "frontend_file": "frontend/src/api/cases.api.ts",
+      "backend_file": "backend/app/api/cases.py"
+    },
+    {
+      "name": "cases-assign-investigator",
+      "method": "POST",
+      "path": "/cases/{case_id}/assign",
+      "frontend_file": "frontend/src/api/cases.api.ts",
+      "backend_file": "backend/app/api/cases.py"
+    },
+    {
+      "name": "cases-close",
+      "method": "POST",
+      "path": "/cases/{case_id}/close",
+      "frontend_file": "frontend/src/api/cases.api.ts",
+      "backend_file": "backend/app/api/cases.py"
+    },
+    {
+      "name": "cases-archive",
+      "method": "POST",
+      "path": "/cases/{case_id}/archive",
+      "frontend_file": "frontend/src/api/cases.api.ts",
+      "backend_file": "backend/app/api/cases.py"
+    },
+    {
+      "name": "alerts-get",
+      "method": "GET",
+      "path": "/alerts/{alert_id}",
+      "frontend_file": "frontend/src/api/alerts.api.ts",
+      "backend_file": "backend/app/api/alerts.py"
+    },
+    {
+      "name": "alerts-resolve",
+      "method": "POST",
+      "path": "/alerts/{alert_id}/resolve",
+      "frontend_file": "frontend/src/api/alerts.api.ts",
+      "backend_file": "backend/app/api/alerts.py"
+    },
+    {
+      "name": "alerts-analytics",
+      "method": "GET",
+      "path": "/alerts/analytics",
+      "frontend_file": "frontend/src/api/alerts.api.ts",
+      "backend_file": "backend/app/api/alerts.py"
+    },
+    {
+      "name": "alerts-rules-list",
+      "method": "GET",
+      "path": "/alerts/rules",
+      "frontend_file": "frontend/src/api/alerts.api.ts",
+      "backend_file": "backend/app/api/alerts.py"
+    },
+    {
+      "name": "alerts-rules-create",
+      "method": "POST",
+      "path": "/alerts/rules",
+      "frontend_file": "frontend/src/api/alerts.api.ts",
+      "backend_file": "backend/app/api/alerts.py"
+    },
+    {
+      "name": "alerts-rules-update",
+      "method": "PATCH",
+      "path": "/alerts/rules/{rule_id}",
+      "frontend_file": "frontend/src/api/alerts.api.ts",
+      "backend_file": "backend/app/api/alerts.py"
+    },
+    {
+      "name": "alerts-link-incident",
+      "method": "POST",
+      "path": "/alerts/{alert_id}/link-incident",
+      "frontend_file": "frontend/src/api/alerts.api.ts",
+      "backend_file": "backend/app/api/alerts.py"
+    },
+    {
+      "name": "risk-policy-get",
+      "method": "GET",
+      "path": "/zero-trust/risk-score/policy",
+      "frontend_file": "frontend/src/api/zeroTrust.api.ts",
+      "backend_file": "backend/app/api/zero_trust.py"
+    },
+    {
+      "name": "risk-policy-patch",
+      "method": "PATCH",
+      "path": "/zero-trust/risk-score/policy",
+      "frontend_file": "frontend/src/api/zeroTrust.api.ts",
+      "backend_file": "backend/app/api/zero_trust.py"
+    },
+    {
+      "name": "risk-users-high-risk",
+      "method": "GET",
+      "path": "/zero-trust/risk-score/users/high-risk",
+      "frontend_file": "frontend/src/api/zeroTrust.api.ts",
+      "backend_file": "backend/app/api/zero_trust.py"
+    },
+    {
+      "name": "hash-migration-status",
+      "method": "GET",
+      "path": "/zero-trust/hash-migration/status",
+      "frontend_file": "frontend/src/api/zeroTrust.api.ts",
+      "backend_file": "backend/app/api/zero_trust.py"
+    },
+    {
+      "name": "hash-migration-start",
+      "method": "POST",
+      "path": "/zero-trust/hash-migration/start",
+      "frontend_file": "frontend/src/api/zeroTrust.api.ts",
+      "backend_file": "backend/app/api/zero_trust.py"
+    },
+    {
+      "name": "hash-migration-backfill",
+      "method": "POST",
+      "path": "/zero-trust/hash-migration/backfill",
+      "frontend_file": "frontend/src/api/zeroTrust.api.ts",
+      "backend_file": "backend/app/api/zero_trust.py"
+    },
+    {
+      "name": "hash-migration-finalize",
+      "method": "POST",
+      "path": "/zero-trust/hash-migration/finalize",
+      "frontend_file": "frontend/src/api/zeroTrust.api.ts",
+      "backend_file": "backend/app/api/zero_trust.py"
+    },
+    {
+      "name": "hash-migration-rollback",
+      "method": "POST",
+      "path": "/zero-trust/hash-migration/rollback",
+      "frontend_file": "frontend/src/api/zeroTrust.api.ts",
+      "backend_file": "backend/app/api/zero_trust.py"
+    },
+    {
+      "name": "policies-get-snapshot",
+      "method": "GET",
+      "path": "/zero-trust/policies/{policy_name}",
+      "frontend_file": "frontend/src/api/zeroTrust.api.ts",
+      "backend_file": "backend/app/api/zero_trust.py"
+    },
+    {
+      "name": "policies-list-versions",
+      "method": "GET",
+      "path": "/zero-trust/policies/{policy_name}/versions",
+      "frontend_file": "frontend/src/api/zeroTrust.api.ts",
+      "backend_file": "backend/app/api/zero_trust.py"
+    },
+    {
+      "name": "policies-list-change-requests",
+      "method": "GET",
+      "path": "/zero-trust/policies/{policy_name}/change-requests",
+      "frontend_file": "frontend/src/api/zeroTrust.api.ts",
+      "backend_file": "backend/app/api/zero_trust.py"
+    },
+    {
+      "name": "policies-create-change-request",
+      "method": "POST",
+      "path": "/zero-trust/policies/{policy_name}/change-requests",
+      "frontend_file": "frontend/src/api/zeroTrust.api.ts",
+      "backend_file": "backend/app/api/zero_trust.py"
+    },
+    {
+      "name": "policies-approve-change-request",
+      "method": "POST",
+      "path": "/zero-trust/policies/change-requests/{change_request_id}/approve",
+      "frontend_file": "frontend/src/api/zeroTrust.api.ts",
+      "backend_file": "backend/app/api/zero_trust.py"
+    },
+    {
+      "name": "policies-reject-change-request",
+      "method": "POST",
+      "path": "/zero-trust/policies/change-requests/{change_request_id}/reject",
+      "frontend_file": "frontend/src/api/zeroTrust.api.ts",
+      "backend_file": "backend/app/api/zero_trust.py"
+    }
+  ]
+}

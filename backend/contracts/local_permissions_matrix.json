@@ -1,0 +1,171 @@
+{
+  "backend_permissions": [
+    {
+      "name": "users-list-all-admin-only",
+      "backend_file": "backend/app/api/users.py",
+      "prefix": "/users",
+      "method": "GET",
+      "path": "/all",
+      "expected_dependency": "require_admin",
+      "expected_roles": ["admin"]
+    },
+    {
+      "name": "cases-create-admin-only",
+      "backend_file": "backend/app/api/cases.py",
+      "prefix": "/cases",
+      "method": "POST",
+      "path": "",
+      "expected_dependency": "require_admin",
+      "expected_roles": ["admin"]
+    },
+    {
+      "name": "cases-assign-admin-only",
+      "backend_file": "backend/app/api/cases.py",
+      "prefix": "/cases",
+      "method": "POST",
+      "path": "/{case_id}/assign",
+      "expected_dependency": "require_admin",
+      "expected_roles": ["admin"]
+    },
+    {
+      "name": "evidence-upload-investigator-or-admin",
+      "backend_file": "backend/app/api/evidence.py",
+      "prefix": "/evidence",
+      "method": "POST",
+      "path": "/upload",
+      "expected_dependency": "require_investigator",
+      "expected_roles": ["admin", "investigator"]
+    },
+    {
+      "name": "alerts-list-admin-only",
+      "backend_file": "backend/app/api/alerts.py",
+      "prefix": "/alerts",
+      "method": "GET",
+      "path": "",
+      "expected_dependency": "require_admin",
+      "expected_roles": ["admin"]
+    },
+    {
+      "name": "audit-logs-auditor-admin-compliance",
+      "backend_file": "backend/app/api/audit.py",
+      "prefix": "/audit",
+      "method": "GET",
+      "path": "/logs",
+      "expected_dependency": "require_auditor_or_admin",
+      "expected_roles": ["admin", "auditor", "compliance_officer"]
+    },
+    {
+      "name": "reports-custody-auditor-admin-compliance",
+      "backend_file": "backend/app/api/reports.py",
+      "prefix": "/reports",
+      "method": "GET",
+      "path": "/evidence/{evidence_id}/custody",
+      "expected_dependency": "require_auditor",
+      "expected_roles": ["admin", "auditor", "compliance_officer"]
+    },
+    {
+      "name": "incidents-create-admin-only",
+      "backend_file": "backend/app/api/incidents.py",
+      "prefix": "/incidents",
+      "method": "POST",
+      "path": "",
+      "expected_dependency": "require_admin",
+      "expected_roles": ["admin"]
+    },
+    {
+      "name": "incidents-update-status-admin-only",
+      "backend_file": "backend/app/api/incidents.py",
+      "prefix": "/incidents",
+      "method": "PATCH",
+      "path": "/{incident_id}/status",
+      "expected_dependency": "require_admin",
+      "expected_roles": ["admin"]
+    },
+    {
+      "name": "compliance-posture-auditor-admin-compliance",
+      "backend_file": "backend/app/api/compliance.py",
+      "prefix": "/compliance",
+      "method": "GET",
+      "path": "/posture",
+      "expected_dependency": "require_auditor",
+      "expected_roles": ["admin", "auditor", "compliance_officer"]
+    },
+    {
+      "name": "zero-trust-risk-policy-admin-only",
+      "backend_file": "backend/app/api/zero_trust.py",
+      "prefix": "/zero-trust",
+      "method": "GET",
+      "path": "/risk-score/policy",
+      "expected_dependency": "require_admin",
+      "expected_roles": ["admin"]
+    }
+  ],
+  "frontend_permissions": [
+    {
+      "name": "admin-dashboard-route",
+      "frontend_file": "frontend/src/App.tsx",
+      "path": "/admin-dashboard",
+      "expected_roles": ["admin"]
+    },
+    {
+      "name": "investigator-dashboard-route",
+      "frontend_file": "frontend/src/App.tsx",
+      "path": "/investigator-dashboard",
+      "expected_roles": ["admin", "investigator"]
+    },
+    {
+      "name": "auditor-dashboard-route",
+      "frontend_file": "frontend/src/App.tsx",
+      "path": "/auditor-dashboard",
+      "expected_roles": ["admin", "auditor"]
+    },
+    {
+      "name": "compliance-dashboard-route",
+      "frontend_file": "frontend/src/App.tsx",
+      "path": "/compliance-dashboard",
+      "expected_roles": ["admin", "compliance_officer"]
+    },
+    {
+      "name": "incidents-route",
+      "frontend_file": "frontend/src/App.tsx",
+      "path": "/incidents",
+      "expected_roles": ["admin", "auditor", "compliance_officer"]
+    },
+    {
+      "name": "dashboard-route-authenticated",
+      "frontend_file": "frontend/src/App.tsx",
+      "path": "/dashboard",
+      "expected_roles": ["admin", "investigator", "auditor", "compliance_officer"]
+    },
+    {
+      "name": "evidence-route-authenticated",
+      "frontend_file": "frontend/src/App.tsx",
+      "path": "/evidence",
+      "expected_roles": ["admin", "investigator", "auditor", "compliance_officer"]
+    },
+    {
+      "name": "cases-route-authenticated",
+      "frontend_file": "frontend/src/App.tsx",
+      "path": "/cases",
+      "expected_roles": ["admin", "investigator", "auditor", "compliance_officer"]
+    },
+    {
+      "name": "alerts-route-authenticated",
+      "frontend_file": "frontend/src/App.tsx",
+      "path": "/alerts",
+      "expected_roles": ["admin", "investigator", "auditor", "compliance_officer"]
+    },
+    {
+      "name": "reports-route-authenticated",
+      "frontend_file": "frontend/src/App.tsx",
+      "path": "/reports",
+      "expected_roles": ["admin", "investigator", "auditor", "compliance_officer"]
+    },
+    {
+      "name": "security-route-authenticated",
+      "frontend_file": "frontend/src/App.tsx",
+      "path": "/security",
+      "expected_roles": ["admin", "investigator", "auditor", "compliance_officer"]
+    }
+  ]
+}

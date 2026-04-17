@@ -1,0 +1,92 @@
+{
+  "contracts": [
+    {
+      "name": "case-shape",
+      "frontend_file": "frontend/src/types/index.ts",
+      "frontend_interface": "Case",
+      "backend_file": "backend/app/schemas/case.py",
+      "backend_class": "CaseResponse",
+      "required_fields": ["id", "title", "description", "status", "created_by", "created_at"]
+    },
+    {
+      "name": "case-status-update",
+      "frontend_file": "frontend/src/api/cases.api.ts",
+      "frontend_interface": "CaseStatusUpdateResponse",
+      "backend_file": "backend/app/schemas/case.py",
+      "backend_class": "CaseStatusUpdateResponse",
+      "required_fields": ["id", "status", "updated_at", "message"]
+    },
+    {
+      "name": "case-note-shape",
+      "frontend_file": "frontend/src/api/cases.api.ts",
+      "frontend_interface": "CaseNote",
+      "backend_file": "backend/app/schemas/case.py",
+      "backend_class": "CaseNoteResponse",
+      "required_fields": ["id", "case_id", "author_id", "note", "note_type", "signature", "signature_key_id", "signature_valid", "created_at"]
+    },
+    {
+      "name": "alert-shape",
+      "frontend_file": "frontend/src/types/index.ts",
+      "frontend_interface": "Alert",
+      "backend_file": "backend/app/schemas/alert.py",
+      "backend_class": "SecurityAlertResponse",
+      "required_fields": ["id", "user_id", "alert_type", "severity", "description", "created_at", "resolved", "resolved_at", "incident_link"]
+    },
+    {
+      "name": "alert-rule-shape",
+      "frontend_file": "frontend/src/api/alerts.api.ts",
+      "frontend_interface": "AlertRule",
+      "backend_file": "backend/app/schemas/alert.py",
+      "backend_class": "AlertRuleResponse",
+      "required_fields": ["id", "name", "description", "alert_type", "severity", "keyword", "min_occurrences", "window_minutes", "escalate_severity", "enabled", "created_by", "created_at", "updated_at"]
+    },
+    {
+      "name": "hash-migration-status",
+      "frontend_file": "frontend/src/api/zeroTrust.api.ts",
+      "frontend_interface": "HashMigrationStatus",
+      "backend_file": "backend/app/schemas/zero_trust.py",
+      "backend_class": "HashMigrationStatusResponse",
+      "required_fields": ["enabled", "current_algorithm", "migration_algorithm", "total_evidence", "migrated_evidence", "pending_evidence", "coverage_percent", "supported_algorithms"]
+    },
+    {
+      "name": "hash-migration-backfill",
+      "frontend_file": "frontend/src/api/zeroTrust.api.ts",
+      "frontend_interface": "HashMigrationBackfillResult",
+      "backend_file": "backend/app/schemas/zero_trust.py",
+      "backend_class": "HashMigrationBackfillResponse",
+      "required_fields": ["processed", "stored", "failed", "errors", "status"]
+    },
+    {
+      "name": "managed-policy-snapshot",
+      "frontend_file": "frontend/src/api/zeroTrust.api.ts",
+      "frontend_interface": "ManagedPolicySnapshot",
+      "backend_file": "backend/app/schemas/zero_trust.py",
+      "backend_class": "SecurityPolicySnapshotResponse",
+      "required_fields": ["policy_name", "active_version", "source", "payload", "approved_at", "approved_by"]
+    },
+    {
+      "name": "managed-policy-version",
+      "frontend_file": "frontend/src/api/zeroTrust.api.ts",
+      "frontend_interface": "ManagedPolicyVersion",
+      "backend_file": "backend/app/schemas/zero_trust.py",
+      "backend_class": "PolicyVersionResponse",
+      "required_fields": ["id", "policy_name", "version_number", "payload", "change_request_id", "approved_by", "approved_at", "approval_note"]
+    },
+    {
+      "name": "managed-policy-change-request",
+      "frontend_file": "frontend/src/api/zeroTrust.api.ts",
+      "frontend_interface": "ManagedPolicyChangeRequest",
+      "backend_file": "backend/app/schemas/zero_trust.py",
+      "backend_class": "PolicyChangeRequestResponse",
+      "required_fields": ["id", "policy_name", "proposed_payload", "reason", "status", "requested_by", "requested_at", "reviewed_by", "reviewed_at", "review_note"]
+    },
+    {
+      "name": "managed-policy-approval",
+      "frontend_file": "frontend/src/api/zeroTrust.api.ts",
+      "frontend_interface": "ManagedPolicyApprovalResponse",
+      "backend_file": "backend/app/schemas/zero_trust.py",
+      "backend_class": "PolicyApprovalResponse",
+      "required_fields": ["request", "version", "applied_payload"]
+    }
+  ]
+}

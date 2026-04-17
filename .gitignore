@@ -1,0 +1,15 @@
+# Python
+**/__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Local environments
+.venv/
+backend/.venv/
+frontend/.env.local
+frontend/.env.development.local
+frontend/.env.production.local
+
+# Runtime evidence artifacts generated during testing
+backend/storage/evidence/*.enc
